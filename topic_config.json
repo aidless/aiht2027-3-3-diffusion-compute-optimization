@@ -1,0 +1,19 @@
+{
+  "code": "3.3",
+  "title": "Diffusion 模型的计算资源优化",
+  "direction": "方向三 · 推理经济性",
+  "required_packages": [
+    "torch",
+    "diffsynth"
+  ],
+  "required_commands": [
+    "git",
+    "nvidia-smi"
+  ],
+  "required_paths": [
+    "data/prompts"
+  ],
+  "hardware_notes": [
+    "固定 GPU 型号待定；本机 6GB 仅够小规模冒烟"
+  ]
+}
