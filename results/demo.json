@@ -1,0 +1,148 @@
+{
+  "topic": "3.3",
+  "generated_by": "scripts/run_demo.py",
+  "protocol": {
+    "prompt_set": [
+      "a cat on a mat",
+      "a red apple on a table",
+      "mountain lake at dawn"
+    ],
+    "model": "TODO_MODEL_NAME",
+    "resolution": [
+      512,
+      512
+    ],
+    "steps": 30,
+    "hardware_model": "待定",
+    "cache": "off",
+    "precision": "fp32",
+    "vram_strategy": "full",
+    "status": "unfrozen",
+    "frozen": false
+  },
+  "protocol_frozen": false,
+  "state_machine_demo": {
+    "placeholder_hardware_status": "unfrozen",
+    "filled_status_before_freeze": "freezable",
+    "filled_status_after_freeze": "frozen",
+    "note": "填实演示用的是演示名字符串，不能当作真实硬件/模型定版；正式冻结须 Mentor/deadline 口径确认后填实并登记来源。"
+  },
+  "scan_table": {
+    "rows": [
+      {
+        "row_id": "base",
+        "changed_dimension": null,
+        "values": {
+          "steps": 30,
+          "cache": "off",
+          "precision": "fp32",
+          "vram_strategy": "full"
+        }
+      },
+      {
+        "row_id": "steps=50",
+        "changed_dimension": "steps",
+        "values": {
+          "steps": 50,
+          "cache": "off",
+          "precision": "fp32",
+          "vram_strategy": "full"
+        }
+      },
+      {
+        "row_id": "steps=10",
+        "changed_dimension": "steps",
+        "values": {
+          "steps": 10,
+          "cache": "off",
+          "precision": "fp32",
+          "vram_strategy": "full"
+        }
+      },
+      {
+        "row_id": "cache=on",
+        "changed_dimension": "cache",
+        "values": {
+          "steps": 30,
+          "cache": "on",
+          "precision": "fp32",
+          "vram_strategy": "full"
+        }
+      },
+      {
+        "row_id": "precision=fp16",
+        "changed_dimension": "precision",
+        "values": {
+          "steps": 30,
+          "cache": "off",
+          "precision": "fp16",
+          "vram_strategy": "full"
+        }
+      },
+      {
+        "row_id": "precision=int8",
+        "changed_dimension": "precision",
+        "values": {
+          "steps": 30,
+          "cache": "off",
+          "precision": "int8",
+          "vram_strategy": "full"
+        }
+      },
+      {
+        "row_id": "vram_strategy=offload",
+        "changed_dimension": "vram_strategy",
+        "values": {
+          "steps": 30,
+          "cache": "off",
+          "precision": "fp32",
+          "vram_strategy": "offload"
+        }
+      }
+    ],
+    "full_factorial_count_example": 36,
+    "note": "OVAT 表每行恰改一维；全因子计数含基线值，用于登记组合规模，不在本 demo 全跑。"
+  },
+  "quality_proxy_demo": {
+    "data": "synthetic_constructed_arrays_not_model_outputs",
+    "ranking": [
+      {
+        "name": "good_synthetic",
+        "sharpness_proxy": 0.021096545292195755,
+        "color_proxy": 0.19408638055416452,
+        "score": 0.21518292584636028,
+        "weights": {
+          "sharpness": 1.0,
+          "color": 1.0
+        },
+        "caveat": "代理指标≠主观质量：分不出纹理与噪声，不判色准/美学；正式质量须固定提示+固定频度评测并登记口径。",
+        "rank": 1
+      },
+      {
+        "name": "bad_blurred_near_gray",
+        "sharpness_proxy": 0.0,
+        "color_proxy": 0.0408248290463943,
+        "score": 0.0408248290463943,
+        "weights": {
+          "sharpness": 1.0,
+          "color": 1.0
+        },
+        "caveat": "代理指标≠主观质量：分不出纹理与噪声，不判色准/美学；正式质量须固定提示+固定频度评测并登记口径。",
+        "rank": 2
+      },
+      {
+        "name": "bad_constant_gray",
+        "sharpness_proxy": 0.0,
+        "color_proxy": 0.0,
+        "score": 0.0,
+        "weights": {
+          "sharpness": 1.0,
+          "color": 1.0
+        },
+        "caveat": "代理指标≠主观质量：分不出纹理与噪声，不判色准/美学；正式质量须固定提示+固定频度评测并登记口径。",
+        "rank": 3
+      }
+    ]
+  },
+  "claims_boundary": "未冻结（硬件/模型占位未填）、合成数据；不测推理时长/显存/加速收益，待固定 GPU 与真实模型后按协议实测。"
+}

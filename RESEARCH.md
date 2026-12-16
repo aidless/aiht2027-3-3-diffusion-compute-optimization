@@ -67,3 +67,11 @@
 - 判据硬门：协议表（含硬件型号占位待填实）确认后冻结；无固定 GPU 前不测加速收益。
 - 当前阻塞/下一步：GPU 推理环境待确认，依赖加速比的结论标红停仿真级。
 - 依据：本地五簇深挖档案 `aiht2027-research/dossiers/systems-hardware-cluster.md §2.8`（外部数字仅引用其中已核验标注者，未核实项不得引用）。本节是研究设计回写，不代表核心原型已完成。
+
+## 本轮实测（2026-12-16 全做批次二）
+
+- 基线协议状态机已落盘（`src/protocol.py`）：硬件型号/模型/提示集仍为占位（待定/TODO 等）→ status=`unfrozen` 且 freeze() 抛错；填实+字段合法 → `freezable` → freeze() 后 `frozen`。demo 中协议状态为 unfrozen（硬件「待定」、模型 TODO 占位），明确未冻结；填实演示路径仅验状态机（freezable→frozen），用的是演示名字符串，不冒充真实定版。
+- 一次一变量表：`build_one_at_a_time_table` 生成 baseline + 步数/缓存/精度/显存策略四维单变量行（demo 7 行含基线，每行恰改一维，函数内断言+测试复核）；全因子计数示例 3×2×3×2=36。
+- 质量代理（固定频度固定规则）：清晰度（灰度梯度均值）+ 色彩（通道离散）代理，纯函数吃 numpy 数组、无挑图路径；明示口径差异——分不出纹理与噪声、不判色准/美学，非主观质量。demo 用构造的合成图（结构图 > 近灰模糊图 > 常数灰图，分数 0.2152 > 0.0408 > 0），排序正确且确定性复算一致。
+- 测试：`python3 -m unittest discover -s tests -v` → Ran 11 tests OK（含原 env_probe 3 个 + 新增 8 个）；demo：`python3 scripts/run_demo.py` → `results/demo.json`（标注未冻结+合成数据）。
+- 未验证：真实模型推理时长/峰值显存/训练吞吐与加速收益均未测；固定 GPU 型号与模型定版待 Mentor 确认后填实协议并按表实测。
